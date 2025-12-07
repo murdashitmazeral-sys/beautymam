@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEAUTYMAM - Pyjamas Femme Maroc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Styles --- */
+        :root {
+            --primary-color: #ddafb8; /* Soft Pink */
+            --text-dark: #333;
+            --text-light: #777;
+            --bg-light: #f9f9f9;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-title); color: var(--text-dark); }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        button { cursor: pointer; font-family: var(--font-body); }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .cart-icon { position: relative; font-size: 1.2rem; background: none; border: none; }
+        
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--primary-color); color: white;
+            font-size: 0.7rem; width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Main Container */
+        #app { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        /* Grid */
+        .hero-title { text-align: center; margin-bottom: 40px; font-size: 2rem; font-style: italic; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card { text-align: center; transition: transform 0.3s ease; cursor: pointer; }
+        .product-card:hover { transform: translateY(-5px); }
+
+        .product-image-container {
+            overflow: hidden; margin-bottom: 15px; height: 400px; background-color: #f0f0f0; position: relative;
+        }
+        
+        .product-image-container img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .product-title { font-size: 1.1rem; margin-bottom: 5px; }
+        .product-price { font-weight: 500; color: var(--primary-color); }
+        .product-sizes-avail { font-size: 0.85rem; color: var(--text-light); margin-top: 5px; }
+
+        /* Detail Page */
+        .product-detail-container { display: flex; flex-wrap: wrap; gap: 40px; }
+        .detail-image { flex: 1 1 400px; }
+        .detail-image img { width: 100%; height: auto; max-height: 700px; object-fit: cover; }
+        .detail-info { flex: 1 1 400px; }
+        .detail-title { font-size: 2.2rem; margin-bottom: 15px; }
+        .detail-description { color: var(--text-light); margin-bottom: 25px; }
+        
+        .price-box { margin-bottom: 25px; font-size: 1.5rem; }
+        .old-price { text-decoration: line-through; color: var(--text-light); font-size: 1.1rem; margin-left: 10px; }
+        .new-price { color: var(--primary-color); font-weight: 700; }
+
+        .size-buttons { display: flex; gap: 10px; margin-bottom: 30px; margin-top: 10px;}
+        .size-btn { width: 45px; height: 45px; border: 1px solid #ddd; background: #fff; transition: all 0.2s; }
+        .size-btn.active { background: #888; color: white; border-color: #888; }
+
+        .add-to-cart-btn {
+            width: 100%; padding: 15px; background: var(--text-dark); color: white;
+            border: none; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; margin-bottom: 30px;
+        }
+        .add-to-cart-btn:hover { background: #555; }
+
+        .dimension-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9rem; }
+        .dimension-table th, .dimension-table td { border: 1px solid #eee; padding: 8px; text-align: center; }
+        .dimension-table th { background: var(--bg-light); }
+
+        .related-products { margin-top: 60px; border-top: 1px solid #eee; padding-top: 40px; }
+
+        /* Cart Modal */
+        .cart-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 200; display: none; justify-content: flex-end;
+        }
+        .cart-modal-overlay.open { display: flex; }
+        
+        .cart-modal-content {
+            background: #fff; width: 400px; max-width: 90%; height: 100%;
+            padding: 30px; overflow-y: auto; display: flex; flex-direction: column;
+        }
+        
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .close-cart { background: none; border: none; font-size: 1.5rem; }
+        .cart-items-list { flex-grow: 1; margin-bottom: 20px; }
+        
+        .cart-item { display: flex; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .cart-item img { width: 60px; height: 80px; object-fit: cover; margin-right: 15px; }
+        
+        .checkout-form { border-top: 2px solid var(--primary-color); padding-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; }
+        
+        .confirm-btn { width: 100%; padding: 15px; background: var(--primary-color); color: white; border: none; font-weight: 600; text-transform: uppercase; }
+        
+        /* Responsive */
+        @media (max-width: 768px) { .product-image-container { height: 300px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BEAUTYMAM</div>
+        <button class="cart-icon" onclick="toggleCart()">Panier 🛒 <span class="cart-count">0</span></button>
+    </header>
+
+    <main id="app"></main>
+
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>Votre Panier</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items-list" id="cartItemsContainer"><p style="text-align:center">Votre panier est vide.</p></div>
+            <div class="checkout-form">
+                 <div style="background:#eee; padding:10px; margin-bottom:15px; text-align:center; font-size:0.9rem;">🚚 Livraison: 2 jours</div>
+                <div class="form-group"><label>Nom Complet</label><input type="text"></div>
+                <div class="form-group"><label>Téléphone</label><input type="tel"></div>
+                <div class="form-group"><label>Adresse</label><textarea rows="3"></textarea></div>
+                <button class="confirm-btn">Confirmer la Commande</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA WITH YOUR DIRECT LINKS ---
+        // Assuming the order matches the previous products:
+        
+        const productsData = [
+            {
+                id: 1,
+                image: 'https://i.ibb.co/bRRfbvY4/593960895-875349108168132-2761648102135253026-n.jpg', // Blue Bear PJ (based on filename)
+                title: 'Ensemble Hiver Nounours Bleu',
+                description: 'Restez au chaud avec cet ensemble bleu ciel côtelé et motifs oursons. Tissu doux et confortable pour des nuits paisibles.',
+                sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+                price: 149, oldPrice: 200
+            },
+            {
+                id: 2,
+                image: 'https://i.ibb.co/9m7SMFRv/595612259-780946078302515-8824720235588429015-n.jpg', // White Button Heart PJ (based on filename)
+                title: 'Pyjama Boutonné Cœurs Colorés',
+                description: 'Pyjama style chemise blanche avec des petits cœurs multicolores. Tissu léger, fermeture boutonnée sur le devant et poches pratiques.',
+                sizes: ['S', 'M', 'L', 'XL'],
+                price: 149, oldPrice: 200
+            },
+            {
+                id: 3,
+                image: 'https://i.ibb.co/Tx9wQGmD/594901363-800789716282956-8493226989818224591-n.jpg', // Black/White Butterfly (based on filename)
+                title: 'Pyjama Papillon Noir & Blanc',
+                description: 'Ensemble de pyjama chic avec motif papillon. Le col et les manches sont ornés de fausse fourrure noire pour une touche de luxe.',
+                sizes: ['M', 'L', 'XL', 'XXL'],
+                price: 149, oldPrice: 200
+            },
+            {
+                id: 4,
+                image: 'https://i.ibb.co/7JRgZYwL/596101606-868163232263229-8040538059747407587-n.jpg', // Red Hearts PJ (based on filename)
+                title: 'Pyjama Cœurs Rouges Passion',
+                description: 'Cet ensemble pyjama romantique présente un motif de cœurs rouges sur fond blanc. Finitions élégantes avec de la fourrure rouge aux poignets.',
+                sizes: ['S', 'M', 'L'],
+                price: 189, oldPrice: 250
+            },
+             {
+                id: 5,
+                image: 'https://i.ibb.co/pB8TDsF8/594471555-1559675595036912-7614766344614648488-n.jpg', // Grey Bear PJ (based on filename)
+                title: 'Pyjama Côtelé Oursons Gris',
+                description: 'Ensemble deux pièces en tissu côtelé gris. Motif oursons en peluche sur l\'ensemble. Coupe décontractée pour un confort optimal à la maison.',
+                sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+                price: 149, oldPrice: 200
+            },
+             {
+                id: 6,
+                image: 'https://i.ibb.co/0pWddhZ8/594423854-1094660212709626-3749536984081073973-n.jpg', // Heart Robe (based on filename)
+                title: 'Robe de Chambre Cœurs & Capuche',
+                description: 'Une robe de chambre ultra-douce en tissu pelucheux. Blanche avec des motifs de cœurs rouges et une capuche à oreilles d\'ours pour un look adorable et confortable.',
+                sizes: ['S', 'M', 'L'],
+                price: 149, oldPrice: 200
+            }
+        ];
+
+        let cart = [];
+        let selectedSize = null;
+        const app = document.getElementById('app');
+
+        window.onload = renderHomePage;
+
+        function renderHomePage() {
+            app.innerHTML = `
+                <h2 class="hero-title">Collection Pyjamas de Luxe</h2>
+                <div class="product-grid">
+                    ${productsData.map(p => `
+                        <div class="product-card" onclick="renderProductPage(${p.id})">
+                            <div class="product-image-container">
+                                <img src="${p.image}" alt="${p.title}">
+                            </div>
+                            <h3 class="product-title">${p.title}</h3>
+                            <div class="product-price">${p.price} DH</div>
+                            <div class="product-sizes-avail">Tailles: ${p.sizes.join(', ')}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            window.scrollTo(0,0);
+        }
+
+        function renderProductPage(id) {
+            const p = productsData.find(x => x.id === id);
+            // Selecting the first 3 related products (excluding the current one)
+            const related = productsData.filter(x => x.id !== id).sort(() => 0.5 - Math.random()).slice(0, 3);
+
+            app.innerHTML = `
+                <div class="product-detail-container">
+                    <div class="detail-image">
+                        <img src="${p.image}" alt="${p.title}">
+                    </div>
+                    <div class="detail-info">
+                        <h2 class="detail-title">${p.title}</h2>
+                        <p class="detail-description">${p.description}</p>
+                        <div class="price-box"><span class="new-price">${p.price} DH</span> <span class="old-price">${p.oldPrice} DH</span></div>
+                        
+                        <span style="font-weight:500">Choisir la taille:</span>
+                        <div class="size-buttons" id="sizeBox">
+                            ${['S','M','L','XL','XXL'].map(s => `<button class="size-btn" onclick="pickSize(this)">${s}</button>`).join('')}
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${p.id})">Ajouter au Panier</button>
+                        
+                        <h3>Guide des Tailles (CM)</h3>
+                        <table class="dimension-table">
+                            <tr><th>Taille</th><th>Poitrine</th><th>Hanches</th></tr>
+                            <tr><td>S</td><td>88-92</td><td>94-98</td></tr>
+                            <tr><td>M</td><td>92-96</td><td>98-102</td></tr>
+                            <tr><td>L</td><td>96-100</td><td>102-106</td></tr>
+                            <tr><td>XL</td><td>100-104</td><td>106-110</td></tr>
+                            <tr><td>XXL</td><td>104-108</td><td>110-114</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="related-products">
+                    <h3 style="text-align:center; margin-bottom:20px">Vous aimerez aussi</h3>
+                    <div class="product-grid">
+                        ${related.map(r => `
+                            <div class="product-card" onclick="renderProductPage(${r.id})">
+                                <div class="product-image-container" style="height:300px">
+                                    <img src="${r.image}">
+                                </div>
+                                <h4>${r.title}</h4>
+                                <div class="product-price">${r.price} DH</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:30px"><a onclick="renderHomePage()" style="text-decoration:underline">← Retour</a></div>
+            `;
+            window.scrollTo(0,0);
+        }
+
+        function pickSize(btn) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSize = btn.innerText;
+        }
+
+        function addToCart(id) {
+            if(!selectedSize) { alert("Veuillez choisir une taille."); return; }
+            cart.push({...productsData.find(p=>p.id===id), size: selectedSize});
+            document.querySelector('.cart-count').innerText = cart.length;
+            toggleCart();
+            selectedSize = null;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('open');
+            const container = document.getElementById('cartItemsContainer');
+            if(cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#777;">Votre panier est vide.</p>';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" style="width: 60px; height: 80px; object-fit: cover;">
+                        <div><h4>${item.title}</h4><p>Taille: ${item.size}</p><p>${item.price} DH</p></div>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+</body>
+</html>
